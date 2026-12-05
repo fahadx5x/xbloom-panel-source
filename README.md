@@ -1,9 +1,15 @@
-<div align="center">
-  <h1>xBloom Smart Panel</h1>
-  <p>A dedicated touchscreen for the xBloom Studio</p>
-</div>
+<p align="center"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/xbp-readme-en-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="docs/images/xbp-readme-en-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/xbp-readme-en-dark.svg">
+  <img alt="xbp — xBloom Smart Panel: Arabic and English touch panel for the xBloom Studio" src="docs/images/xbp-readme-en-light.svg" width="100%">
+</picture></p>
 
-**English** · [العربية](README.ar.md)
+<p align="center"><b>English</b> · <a href="README.ar.md">العربية</a></p>
+
+<sub>Independent project, not affiliated with xBloom or Elecrow. "xBloom" and "CrowPanel" are trademarks of their owners.
+The MIT licence covers the source code only; it does not cover the xbp logo, icons or the project's original artwork
+(see [docs/images/NOTICE-brand.md](docs/images/NOTICE-brand.md)). Artwork set in IBM Plex Sans Arabic (SIL OFL 1.1).</sub>
 
 [Install or update](#install-or-update) · [Hardware](#hardware) · [Build from source](#build-from-source) · [Known issues](#known-issues)
 
@@ -91,6 +97,6 @@ Thanks to Mansour Alshekhi ([xbloom-py](https://github.com/Alshekhi/xbloom-py)),
 
 ## Licence
 
-The project's source code is [MIT-licensed](LICENSE). Third-party components and the Thmanyah Sans glyphs embedded in the signed firmware retain their own licences. See the [third-party notices](THIRD_PARTY_NOTICES.md) and [licence texts](licenses/).
+The project's source code is [MIT-licensed](LICENSE). The MIT licence does not cover the xbp logo, icons or the project's original artwork; see the [brand notice](docs/images/NOTICE-brand.md). Third-party components and the Thmanyah Sans glyphs embedded in the signed firmware retain their own licences. See the [third-party notices](THIRD_PARTY_NOTICES.md) and [licence texts](licenses/).
 
 xBloom Smart Panel is an independent project. xBloom and Elecrow have no affiliation with, endorsement of, or support role in the project. xBloom and CrowPanel are trademarks of their respective owners.

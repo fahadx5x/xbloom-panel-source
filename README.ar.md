@@ -1,11 +1,17 @@
 <div dir="rtl">
 
-<div align="center">
-  <h1>xBloom Smart Panel</h1>
-  <p>لوحة لمس مخصّصة للتحكّم بماكينة xBloom Studio</p>
-</div>
+<p align="center"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/xbp-readme-ar-dark-mobile.svg">
+  <source media="(max-width: 600px)" srcset="docs/images/xbp-readme-ar-light-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/xbp-readme-ar-dark.svg">
+  <img alt="xbp — لوحة xBloom الذكية: واجهة لمس بالعربية والإنجليزية لآلة xBloom Studio" src="docs/images/xbp-readme-ar-light.svg" width="100%">
+</picture></p>
 
-**العربية** · [English](README.md)
+<p align="center"><a href="README.md">English</a> · <b>العربية</b></p>
+
+<sub>مشروع مستقل، لا يتبع xBloom ولا Elecrow. «xBloom» و«CrowPanel» علامتان تجاريتان لأصحابهما.
+رخصة MIT تخص الشيفرة المصدرية فقط، ولا تشمل شعار xbp ولا الأيقونات ولا الرسومات الأصلية لهوية المشروع
+(انظر [docs/images/NOTICE-brand.md](docs/images/NOTICE-brand.md)). خط الرسومات: IBM Plex Sans Arabic (رخصة SIL OFL 1.1).</sub>
 
 [التثبيت والتحديث](#التثبيت-والتحديث) · [الأجهزة المتوافقة](#الأجهزة-المتوافقة) · [البناء من المصدر](#البناء-من-المصدر) · [المشكلات المعروفة](#المشكلات-المعروفة)
 
@@ -97,7 +103,7 @@ idf.py -B build-prod -D SDKCONFIG=build-prod/sdkconfig -D SDKCONFIG_DEFAULTS="sd
 
 ## الترخيص
 
-كود المشروع متاح بموجب [رخصة MIT](LICENSE). تحتفظ مكوّنات الأطراف الثالثة وحروف خط ثمانية المضمّنة في البرنامج الموقّع بتراخيصها الخاصة. راجع [إشعارات الأطراف الثالثة](THIRD_PARTY_NOTICES.md) و[نصوص التراخيص](licenses/).
+كود المشروع متاح بموجب [رخصة MIT](LICENSE). ولا تشمل رخصة MIT شعار xbp ولا الأيقونات ولا الرسومات الأصلية للمشروع؛ راجع [إشعار الهوية](docs/images/NOTICE-brand.md). تحتفظ مكوّنات الأطراف الثالثة وحروف خط ثمانية المضمّنة في البرنامج الموقّع بتراخيصها الخاصة. راجع [إشعارات الأطراف الثالثة](THIRD_PARTY_NOTICES.md) و[نصوص التراخيص](licenses/).
 
 المشروع مستقل عن xBloom وElecrow ولا يحظى باعتماد أيّ منهما أو دعمهما. الاسمان xBloom وCrowPanel علامتان تجاريتان لأصحابهما.
 
