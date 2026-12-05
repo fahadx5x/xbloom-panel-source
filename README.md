@@ -3,8 +3,6 @@
   <p>A dedicated touchscreen for the xBloom Studio</p>
 </div>
 
-![Illustration of a separate touchscreen next to a pour-over coffee machine](docs/images/xbloom-panel-cover.jpg)
-
 **English** · [العربية](README.ar.md)
 
 [Install or update](#install-or-update) · [Hardware](#hardware) · [Build from source](#build-from-source) · [Known issues](#known-issues)
@@ -64,12 +62,16 @@ Use [ESP-IDF v5.5.6](https://github.com/espressif/esp-idf/releases/tag/v5.5.6) i
 | | Project release | Local build |
 | --- | --- | --- |
 | **Firmware image** | [Signed release image](https://github.com/fahadx5x/xbloom-panel-updates/releases/tag/v1.0.0) | `firmware/build-prod/xbp_native.bin`, unsigned |
-| **Updates** | Uses the project's signed Wi-Fi update channel | Use USB with a compatible bootloader. The local image cannot use the project's signed update channel. |
+| **Updates** | Uses the project's signed Wi-Fi update channel | USB only, with a compatible bootloader. Unsigned: no official over-the-air updates. |
 | **Arabic glyphs** | Included under the font's separate licence | Generate locally using the [font setup guide](tools/fonts/README.md). |
 
 For an app-only USB write to a panel already configured with this project's bootloader and partition layout, verify the active boot slot first. `app0` starts at `0x10000`. Writing only that partition without a full-chip erase leaves NVS and the recipe data partition intact. See the [partition table](firmware/partitions.csv).
 
-The checked-in build preset enables prerelease discovery and uses the default OTA feed. The feed and channel are configurable in [Kconfig](firmware/main/Kconfig.projbuild) and the [production preset](firmware/sdkconfig.production).
+### Official updates and your own builds
+
+- **Official firmware.** Over-the-air updates come only from the project's signed releases in [xbloom-panel-updates](https://github.com/fahadx5x/xbloom-panel-updates/releases). A panel installs an update only if it carries a valid signature from the same release key as the firmware it is running.
+- **Your own build.** An image built from this source is unsigned. It does not receive the project's over-the-air updates, and it cannot install them, because the signed-update check needs signed running firmware and the release key is not public. Write your builds over USB, and return to an official release over USB as well.
+- **Settings.** `CONFIG_XBP_OTA_REPO` in [Kconfig](firmware/main/Kconfig.projbuild) only sets which GitHub repository the panel checks; the source default is a placeholder. The [production preset](firmware/sdkconfig.production) sets `CONFIG_XBP_OTA_ALLOW_PRERELEASE=y`; set it to `n` if your build should ignore pre-releases. Neither setting makes a build signed.
 
 ## Known issues
 
