@@ -17,6 +17,8 @@ xBloom Smart Panel is independent ESP-IDF and LVGL firmware for the **Elecrow Cr
 
 **Stable firmware · [v1.0.0](https://github.com/fahadx5x/xbloom-panel-updates/releases/tag/v1.0.0)**. This repository contains the source. The release page has the project's signed firmware, checksums, and release notes.
 
+**Website and user guide · [xbp.alnassar.live](https://xbp.alnassar.live/en)**. The [guide](https://xbp.alnassar.live/en/docs) covers setup, recipes, brewing, schedules and updates. Direct installation from the browser is being prepared; until then, follow the steps below.
+
 ## Install or update
 
 1. [Check your panel model and board revision](#hardware).
