@@ -1,0 +1,5 @@
+## Exact versions only (BUILD_MANIFEST.md). LittleFS: the version Rev 3 runs (joltwallet/littlefs 1.23.1), so the
+## partition is read with the same on-flash format it was written with.
+dependencies:
+  idf: "==5.5.6"
+  joltwallet/littlefs: "==1.23.1"

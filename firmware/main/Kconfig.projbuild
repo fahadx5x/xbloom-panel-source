@@ -1,0 +1,58 @@
+menu "xBloom Smart Panel"
+
+choice XBP_VARIANT
+    prompt "Build variant (ARCHITECTURE.md section 9)"
+    default XBP_VARIANT_CORE
+    help
+        CORE: screen, touch, UI, local library, local scheduling, settings and storage. No network stack linked.
+        CONNECTED: CORE plus Wi-Fi, time service, xBloom account and cloud sync.
+        FULL: the same as CONNECTED in this source.
+
+config XBP_VARIANT_CORE
+    bool "CORE"
+config XBP_VARIANT_CONNECTED
+    bool "CONNECTED"
+config XBP_VARIANT_FULL
+    bool "FULL"
+endchoice
+
+config XBP_HAS_NETWORK
+    bool
+    default y if XBP_VARIANT_CONNECTED || XBP_VARIANT_FULL
+
+config XBP_PRODUCTION
+    bool "Production build (1.0.0-rc1 and later)"
+    default n
+    help
+        The build that goes to users (firmware/sdkconfig.production). It cannot hold the test
+        servers, the heap diagnostics or the development console: those options depend on it being off. The
+        build stops unless updates must carry a valid signature (CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT).
+
+config XBP_LIBRARY_WRITE
+    bool "Write the recipe library to flash (N3 W1)"
+    default n
+    help
+        Off: the LittleFS partition is mounted read-only and the Rev 3 library is shown from RAM (nothing is written).
+        On (owner approved 2026-11-19): read-write mount, never formatted; the Native library lives in /xbpn/lib and is
+        migrated once from the Rev 3 file, which is only read. Recipes from Rev 3's test mode are flagged test data.
+
+config XBP_KEEP_SESSION
+    bool "Keep the xBloom session over a restart (Rev 3 D42)"
+    default y
+    help
+        On: the session token is kept in NVS namespace xbpn_acct (not encrypted: NVS encryption needs eFuses, D38).
+        Off: only the email is kept; the token lives in RAM and a restart asks for a new sign-in. The password is never
+        kept either way. To be decided before a public release.
+
+config XBP_OTA_REPO
+    string "Software update: the GitHub repository with Native's releases (owner/name)"
+    default "native-panel/releases"
+    help
+        Rev 3's D50: the panel reads this repository's latest release. Until the owner sets one up and publishes there,
+        Check answers that no release has been published.
+
+config XBP_OTA_ALLOW_PRERELEASE
+    bool "Software update: accept pre-releases"
+    default n
+
+endmenu

@@ -1,0 +1,6 @@
+# Font files the generator accepts (SHA-256). A different file is refused, so every build draws the same glyphs.
+f2762ffbe17351193e3d630dd10f0c3a965e6c873998dfdeda2bd0dcad7985c6  thmanyahsans-Medium.otf
+72cc27021cc1a503e5c03b072df8b16d55c78983e5fd73a4cdf92b5a600af2f7  thmanyahsans-Bold.otf
+40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82  Inter-Regular.ttf
+97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872  Inter-Medium.ttf
+288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f  Inter-Bold.ttf

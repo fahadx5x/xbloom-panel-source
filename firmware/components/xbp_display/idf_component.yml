@@ -1,0 +1,4 @@
+## Exact versions only (BUILD_MANIFEST.md). The resolved tree is frozen in firmware/dependencies.lock.
+dependencies:
+  idf: "==5.5.6"
+  lvgl/lvgl: "==9.5.0"

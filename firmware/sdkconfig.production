@@ -1,0 +1,30 @@
+# xBloom Smart Panel Native: the Production build (1.0.0-rc1, the owner 2026-11-29). Read after sdkconfig.defaults:
+#   tools\build_prod.ps1   (build-prod, its own sdkconfig; never the development build folders)
+# The board, display, Bluetooth, Wi-Fi and memory settings are the same as in every build (sdkconfig.defaults).
+
+# Production: no test servers, no heap diagnostics, no development console (Kconfig makes them
+# unselectable here; app_main.cpp stops the build if one is on)
+CONFIG_XBP_PRODUCTION=y
+
+# The recipe library is read-write on flash, never formatted (as on the owner's panel since N3 W1)
+CONFIG_XBP_LIBRARY_WRITE=y
+# The xBloom session over a restart (Rev 3 D42): the token in NVS xbpn_acct, not encrypted (NVS encryption needs
+# eFuses, which this project never changes). The password is never kept.
+CONFIG_XBP_KEEP_SESSION=y
+
+# Software update from GitHub Releases (the public releases repository). Release candidates are GitHub pre-releases;
+# a final 1.0.0 build turns this off so it takes final releases only.
+CONFIG_XBP_OTA_ALLOW_PRERELEASE=y
+# CONFIG_XBP_OTA_REPO is set by the owner's choice of the public repository (Kconfig default until then)
+
+# Every update must carry a signature from the release key (RSA-3072, the Secure Boot V2 scheme) before the boot slot
+# changes. This uses no eFuse and no hardware Secure Boot: the trusted key is the one that signed the running image,
+# so the image flashed over USB must be signed too. The bootloader is not changed (an app-only flash).
+CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT=y
+CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
+CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
+# Signed after the build with the key kept outside the project (tools\sign_release.ps1), never during it
+CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=n
+
+# Rollback stays on: an update confirms itself after 30 s of normal running, or the bootloader returns to the old slot
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y

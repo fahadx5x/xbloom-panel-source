@@ -1,0 +1,9 @@
+# xBloom Smart Panel Native: the panel's existing layout, unchanged (STORAGE_FORMAT.md section 1).
+# Same offsets as the Rev 3 firmware, so an app-only write to app0 (0x10000) leaves NVS, otadata and the
+# user's data partition exactly as they are. The data partition keeps its name "spiffs" (it holds LittleFS).
+# Name,   Type, SubType, Offset,   Size
+nvs,      data, nvs,     0x9000,   0x5000,
+otadata,  data, ota,     0xe000,   0x2000,
+app0,     app,  ota_0,   0x10000,  0x600000,
+app1,     app,  ota_1,   0x610000, 0x600000,
+spiffs,   data, spiffs,  0xc10000, 0x3E0000,

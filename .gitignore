@@ -1,0 +1,11 @@
+firmware/build*/
+firmware/managed_components/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/fonts-private/
+.fontvenv/
+*.otf
+*.ttf
+*.pem
+*.key
+*.bin

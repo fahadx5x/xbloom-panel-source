@@ -1,0 +1,136 @@
+# xBloom Smart Panel Native, every build variant (BUILD_MANIFEST.md, DECISIONS.md).
+CONFIG_IDF_TARGET="esp32s3"
+
+# Flash 16 MB, the panel's partition layout (unchanged from the device)
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# CPU and caches (Elecrow's example settings for this board)
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_ESP32S3_INSTRUCTION_CACHE_32KB=y
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# PSRAM: octal, 80 MHz. Code and read-only data run from PSRAM (ADR-004): writing to flash then no longer has to
+# switch the caches off, which would starve the RGB frame-buffer reads and show as lines on the screen.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_XIP_FROM_PSRAM=y
+
+# RGB panel: the interrupt and its bounce-buffer refill stay usable while flash is busy; the DMA restarts at a
+# vertical sync after any underrun instead of drifting (which shows as a shifted picture)
+CONFIG_LCD_RGB_ISR_IRAM_SAFE=y
+CONFIG_LCD_RGB_RESTART_IN_VSYNC=y
+
+# FreeRTOS: 1 kHz tick, run-time statistics for the CPU-load figures
+CONFIG_FREERTOS_HZ=1000
+CONFIG_FREERTOS_USE_TRACE_FACILITY=y
+CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
+
+# Watchdogs on, both idle tasks watched
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=5
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU0=y
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=6144
+
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# LVGL 9.5 (DECISIONS.md ADR-002)
+CONFIG_LV_COLOR_DEPTH_16=y
+# ADR-012: LVGL renders with two draw units (core 0 was 3% busy while core 1 drew lists at 30 ms per frame)
+CONFIG_LV_OS_FREERTOS=y
+CONFIG_LV_DRAW_SW_DRAW_UNIT_CNT=2
+CONFIG_LV_DRAW_THREAD_STACK_SIZE=5120
+CONFIG_LV_MEM_SIZE_KILOBYTES=64
+# LVGL fast-memory code in IRAM costs 105 KB of internal RAM (measured 2026-11-18): off until an A/B on hardware proves it pays
+CONFIG_LV_ATTRIBUTE_FAST_MEM_USE_IRAM=n
+CONFIG_LV_USE_LOG=n
+CONFIG_LV_USE_SYSMON=n
+CONFIG_LV_FONT_MONTSERRAT_14=y
+CONFIG_LV_FONT_MONTSERRAT_20=y
+CONFIG_LV_BUILD_EXAMPLES=n
+CONFIG_LV_BUILD_DEMOS=n
+CONFIG_LV_USE_DEMO_WIDGETS=n
+# N2 text: LVGL reorders right-to-left runs; joining is done by xbp_text before text reaches LVGL (ADR-011)
+CONFIG_LV_USE_BIDI=y
+CONFIG_LV_USE_ARABIC_PERSIAN_CHARS=n
+CONFIG_LV_FONT_MONTSERRAT_16=y
+CONFIG_LV_FONT_MONTSERRAT_28=y
+# LVGL heap: 64 KB internal + one 384 KB PSRAM pool added at start (xbp_display); TLSF must allow pools that large
+CONFIG_LV_MEM_POOL_EXPAND_SIZE_KILOBYTES=384
+CONFIG_LV_ASSERT_HANDLER_INCLUDE="xbp_lv_assert.h"
+# N3 LittleFS (ADR-014): the same component version and geometry as Rev 3, so the on-flash format is the same one.
+# The partition is mounted read-only first, never formatted on a failure (xbp_storage).
+CONFIG_LITTLEFS_MAX_PARTITIONS=3
+CONFIG_LITTLEFS_PAGE_SIZE=256
+CONFIG_LITTLEFS_OBJ_NAME_LEN=64
+CONFIG_LITTLEFS_READ_SIZE=128
+CONFIG_LITTLEFS_WRITE_SIZE=128
+CONFIG_LITTLEFS_LOOKAHEAD_SIZE=128
+CONFIG_LITTLEFS_CACHE_SIZE=512
+CONFIG_LITTLEFS_BLOCK_CYCLES=512
+CONFIG_LITTLEFS_USE_MTIME=y
+CONFIG_LITTLEFS_MTIME_USE_SECONDS=y
+
+# N4 (B1): Bluetooth LE for the machine link (BLE_PROTOCOL.md): NimBLE, central only, one link, started on demand.
+# Host memory in PSRAM. Nothing is kept in NVS: no bonding store, no RF calibration data.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=y
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=n
+CONFIG_BT_NIMBLE_ROLE_BROADCASTER=n
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=y
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+CONFIG_BT_NIMBLE_MEM_ALLOC_MODE_EXTERNAL=y
+CONFIG_BT_NIMBLE_NVS_PERSIST=n
+CONFIG_BT_NIMBLE_SECURITY_ENABLE=n
+CONFIG_BT_NIMBLE_LOG_LEVEL_WARNING=y
+CONFIG_ESP_PHY_CALIBRATION_AND_DATA_STORAGE=n
+# The controller's code runs from flash (here PSRAM, ADR-004), not IRAM: about 20 KB more internal RAM. One link and
+# one scan at most.
+CONFIG_BT_CTRL_RUN_IN_FLASH_ONLY=y
+CONFIG_BT_CTRL_BLE_MAX_ACT=2
+# B02: Bluetooth on core 1; core 0 keeps the display's bounce-buffer refill (flicker while the machine streams)
+CONFIG_BT_CTRL_PINNED_TO_CORE_1=y
+CONFIG_BT_NIMBLE_PINNED_TO_CORE_1=y
+
+# B2 (N5a): Wi-Fi station and the SNTP clock. The driver keeps nothing in NVS (a network stored by Rev 3 is never
+# read); its buffers and lwIP's go to PSRAM where possible, its code stays out of IRAM: internal RAM is the limit.
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+CONFIG_ESP_WIFI_NVS_ENABLED=n
+CONFIG_ESP_WIFI_IRAM_OPT=n
+CONFIG_ESP_WIFI_RX_IRAM_OPT=n
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=8
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=16
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=16
+CONFIG_ESP_WIFI_SOFTAP_SUPPORT=n
+CONFIG_ESP_WIFI_ENTERPRISE_SUPPORT=n
+CONFIG_LWIP_SNTP_MAX_SERVERS=3
+CONFIG_LWIP_IPV6=n
+
+# B2 (N5a) internal RAM: the .bss of lwIP, net80211, pp and bt in PSRAM (IDF option), mbedTLS and the NVS cache in PSRAM.
+CONFIG_SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY=y
+CONFIG_MBEDTLS_INTERNAL_MEM_ALLOC=n
+CONFIG_MBEDTLS_EXTERNAL_MEM_ALLOC=y
+CONFIG_NVS_ALLOCATE_CACHE_IN_SPIRAM=y
+
+# B2 (N5a) internal RAM, Wi-Fi driver: fewer static buffers, no A-MPDU (small traffic only); plain malloc above 4 KB goes to PSRAM.
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=4
+CONFIG_ESP_WIFI_MGMT_SBUF_NUM=12
+CONFIG_ESP_WIFI_AMPDU_RX_ENABLED=n
+CONFIG_ESP_WIFI_AMPDU_TX_ENABLED=n
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=512
+
+# B4 internal RAM (Wi-Fi + TLS + the account measured 2026-11-20: 36.8 KB free at rest, 3 KB lowest): plain malloc
+# above 512 bytes goes to PSRAM; the two LVGL draw threads use about 1.5 KB of their stack (drawing unchanged).
+CONFIG_LV_DRAW_THREAD_STACK_SIZE=5120
+
+# B6 internal RAM: Wi-Fi's static TX buffers sit in internal RAM (about 1.7 KB each). 16 -> 6 frees 17 KB, so BLE
+# (about 30 KB) can start with Wi-Fi and the account on. The panel sends small HTTPS messages.
+CONFIG_ESP_WIFI_STATIC_TX_BUFFER_NUM=6
