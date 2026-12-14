@@ -21,11 +21,9 @@ xBloom Smart Panel is independent ESP-IDF and LVGL firmware for the **Elecrow Cr
 
 ## Video
 
-[![xbp: a smart panel for xBloom Studio (video, in Arabic)](https://img.youtube.com/vi/FtwNnNZCs6Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=FtwNnNZCs6Y)
+[![xbp: a smart panel for xBloom Studio](https://img.youtube.com/vi/IpBN_gkHYO8/maxresdefault.jpg)](https://www.youtube.com/watch?v=IpBN_gkHYO8)
 
-The videos are in Arabic.
-
-- [Browser installation walkthrough](https://www.youtube.com/watch?v=xXcXJOL8EvI)
+- [How to install from your browser (guide)](https://www.youtube.com/watch?v=slxRgPzRo7Y)
 
 ## Install or update
 
