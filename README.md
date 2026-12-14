@@ -17,7 +17,15 @@ xBloom Smart Panel is independent ESP-IDF and LVGL firmware for the **Elecrow Cr
 
 **Stable firmware · [v1.0.0](https://github.com/fahadx5x/xbloom-panel-updates/releases/tag/v1.0.0)**. This repository contains the source. The release page has the project's signed firmware, checksums, and release notes.
 
-**Website and user guide · [xbp.alnassar.live](https://xbp.alnassar.live/en)**. The [guide](https://xbp.alnassar.live/en/docs) covers setup, recipes, brewing, schedules and updates. Direct installation from the browser is being prepared; until then, follow the steps below.
+**Website and user guide · [xbp.alnassar.live](https://xbp.alnassar.live/en)**. The [guide](https://xbp.alnassar.live/en/docs) covers setup, recipes, brewing, schedules and updates. You can [install 1.0.0 from your browser](https://xbp.alnassar.live/en#install).
+
+## Video
+
+[![xbp: a smart panel for xBloom Studio (video, in Arabic)](https://img.youtube.com/vi/FtwNnNZCs6Y/maxresdefault.jpg)](https://www.youtube.com/watch?v=FtwNnNZCs6Y)
+
+The videos are in Arabic.
+
+- [Browser installation walkthrough](https://www.youtube.com/watch?v=xXcXJOL8EvI)
 
 ## Install or update
 
@@ -25,7 +33,7 @@ xBloom Smart Panel is independent ESP-IDF and LVGL firmware for the **Elecrow Cr
 2. If your panel is already running a signed **1.0.0 release candidate**, connect it to Wi-Fi. Tap the machine name in the status bar to open **Settings**, then go to **Software update → Check for update → Install**. The panel verifies the image before switching to it and rolls back if the new firmware fails to confirm startup.
 3. Open **Settings → Machine** to select your xBloom Studio, then open **Recipes** to create or choose a recipe.
 
-The release page documents the update from a release candidate. For a factory-fresh or repurposed panel, first confirm the bootloader and [flash layout](firmware/partitions.csv) before writing the release's application image over USB.
+For a first installation, use the [browser installer](https://xbp.alnassar.live/en#install) with Chrome or Edge on a computer and a USB data cable. It **erases the whole panel**, including anything stored on it. It is for board V1.1–V1.3 only ([check yours](#hardware)). The release page documents the update from a release candidate.
 
 ## What the panel does
 
